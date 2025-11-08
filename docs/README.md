@@ -90,7 +90,14 @@ metrics-alerts-app/
 ├── LICENSE
 └── CONTRIBUTING.md
 ```
+#Kubernetes Alerts (Prometheus + Alertmanager)
+Deployed kube-prometheus-stack via Helm (namespace: monitoring).
+Added `ServiceMonitor` for app metrics scraping.
+Added `PrometheusRule` for:
+**HighCPUUsage** (app_cpu_percent > 80%)
+**HighMemoryUsage** (app_memory_percent > 85%)
+Verified Prometheus at http://localhost:9090/alerts
+Verified Alertmanager at http://localhost:9093
 
-## Notas
-- YAML y Dockerfile sin comentarios por requerimiento.
+## Notes
 - El target de Prometheus en Docker apunta a `host.docker.internal:5000` para acceder al contenedor `app` via host.
