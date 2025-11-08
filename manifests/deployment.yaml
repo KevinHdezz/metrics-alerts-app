@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metrics-alerts-app
+  labels:
+    app: metrics-alerts-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: metrics-alerts-app
+  template:
+    metadata:
+      labels:
+        app: metrics-alerts-app
+    spec:
+      containers:
+        - name: app
+          image: metrics-alerts-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+              name: http
