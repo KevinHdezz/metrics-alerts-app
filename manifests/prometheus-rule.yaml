@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: metrics-alerts-rules
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: metrics-alerts
+      rules:
+        - alert: HighCPUUsage
+          expr: 'app_cpu_percent > 80'
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'High CPU usage detected'
+            description: 'Instance {{ $labels.instance }} CPU usage is above 80% (current: {{ $value }}%)'
+        - alert: HighMemoryUsage
+          expr: 'app_memory_percent > 85'
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: 'High Memory usage detected'
+            description: 'Instance {{ $labels.instance }} memory usage is above 85% (current: {{ $value }}%)'
