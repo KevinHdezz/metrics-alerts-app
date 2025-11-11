@@ -1,14 +1,32 @@
-apiVersion: monitoring.coreos.com/v1
-kind: ServiceMonitor
-metadata:
-  name: metrics-alerts-servicemonitor
-  labels:
-    release: prometheus
-spec:
-  selector:
-    matchLabels:
-      app: metrics-alerts-app
-  endpoints:
-    - port: http
-      path: /metrics
-      interval: 5s
+# Prometheus configuration for metrics-alerts-app
+# Defines scrape interval, alertmanager target, rule files and scrape targets for the Flask app and Prometheus itself
+
+# Global settings
+# Adjust scrape and evaluation intervals if needed
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+# List of rule files. In the Prometheus container, this should match where Helm mounts the rules.
+rule_files:
+  - "/etc/prometheus/prometheus-rule.yaml"
+
+# Scrape configurations for targets
+scrape_configs:
+  # Scrape the Flask app exposing metrics on /metrics
+  - job_name: "flask-app"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:5000"]
+
+  # Scrape the Prometheus server itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
