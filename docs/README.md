@@ -88,22 +88,37 @@ helm install prometheus prometheus-community/prometheus
 ```
 metrics-alerts-app/
 ├── app/
+│   ├── __init__.py
 │   ├── main.py
 │   └── metrics.py
-├── Dockerfile
-├── docker-compose.yaml
 ├── manifests/
 │   ├── deployment.yaml
 │   ├── service.yaml
 │   ├── prometheus.yaml
+│   ├── prometheus-rule.yaml
 │   ├── grafana.yaml
 │   └── alertmanager.yaml
 ├── grafana-provisioning/
 │   ├── datasources/
+│   │   └── datasource.yaml
 │   └── dashboards/
-├── fix-prometheus.sh
-├── trigger_alert.sh
-└── README.md
+│       ├── dashboard.yaml
+│       └── dashboard.json
+├── configs/
+│   ├── prometheus_alerts.json
+│   ├── alertmanager_alerts.json
+│   ├── alerts_status.txt
+│   └── README.md
+├── scripts/
+│   ├── fix-prometheus.sh
+│   ├── trigger_alert.sh
+│   └── README.md
+├── Dockerfile
+├── docker-compose.yaml
+├── requirements.txt
+├── README.md
+└── LICENSE
+
 ```
 
 ---
