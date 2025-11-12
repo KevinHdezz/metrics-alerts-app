@@ -98,6 +98,7 @@ metrics-alerts-app/
 │   ├── prometheus-rule.yaml
 │   ├── grafana.yaml
 │   └── alertmanager.yaml
+│   └── alertmanager-gmail.yaml
 ├── grafana-provisioning/
 │   ├── datasources/
 │   │   └── datasource.yaml
@@ -133,11 +134,24 @@ Custom alerts (`PrometheusRule`) include:
 These are visible under the **“Alerts”** tab in Prometheus and in the **Alertmanager** UI.
 
 ---
+#Email Alerts (Gmail Integration)
+
+This setup includes a working email notification system integrated with Alertmanager and Gmail SMTP.
+	•	Each alert (e.g., HighCPUUsage, HighMemoryUsage, and Watchdog) triggers a custom HTML email.
+	•	Emails are sent automatically to the configured recipient (e.g., Kevin.hs1811@gmail.com).
+	•	SMTP credentials are stored securely as a Kubernetes Secret:
+ 
+ ```
+kubectl create secret generic alertmanager-prometheus-kube-prometheus-alertmanager \
+  --from-file=alertmanager.yaml=manifests/alertmanager-gmail.yaml \
+  -n monitoring
+
+
+ ```
 
 ## Notes
 
 - Prometheus scrapes the Flask app using `host.docker.internal:5000` when running locally.
-- Slack and Outlook alert notifications will be integrated in a future version.
 - Tested with **Prometheus Operator 79.4.1** and **Grafana 11.4.0**.
 
 ---
