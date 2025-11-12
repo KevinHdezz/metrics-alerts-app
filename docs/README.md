@@ -1,4 +1,4 @@
-# Metrics Alerts App
+# Metrics Alerts App v1.2
 
 ## Overview
 
@@ -142,7 +142,7 @@ This setup includes a working email notification system integrated with Alertman
 	•	SMTP credentials are stored securely as a Kubernetes Secret:
  
  ```
-kubectl create secret generic alertmanager-prometheus-kube-prometheus-alertmanager \
+kubectl create secret alertmanager-prometheus-kube-prometheus-alertmanager \
   --from-file=alertmanager.yaml=manifests/alertmanager-gmail.yaml \
   -n monitoring
 
